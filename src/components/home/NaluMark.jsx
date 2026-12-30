@@ -3,22 +3,22 @@ import { DIVISIONS } from "@/lib/brands";
 
 const W = 920;
 const H = 280;
-const STEPS = 44;
+const STEPS = 10;
 
-/* Smooth a list of points into one flowing path using quadratic midpoints. */
-function curve(points) {
-  const [first, ...rest] = points;
-  let d = `M${first[0]},${first[1]}`;
-  rest.forEach((point, index) => {
-    const next = rest[index + 1];
-    if (!next) {
-      d += ` L${point[0]},${point[1]}`;
-      return;
-    }
-    d += ` Q${point[0]},${point[1]} ${((point[0] + next[0]) / 2).toFixed(1)},${(
-      (point[1] + next[1]) / 2
-    ).toFixed(1)}`;
-  });
+const f = (value) => Number(value.toFixed(1));
+
+/* Catmull-Rom → cubic bezier: every current stays one smooth, open C path. */
+function cubicPath(points) {
+  let d = `M${f(points[0][0])},${f(points[0][1])}`;
+  for (let i = 0; i < points.length - 1; i += 1) {
+    const p0 = points[i - 1] || points[i];
+    const p1 = points[i];
+    const p2 = points[i + 1];
+    const p3 = points[i + 2] || p2;
+    const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
+    const c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+    d += ` C${f(c1[0])},${f(c1[1])} ${f(c2[0])},${f(c2[1])} ${f(p2[0])},${f(p2[1])}`;
+  }
   return d;
 }
 
@@ -32,54 +32,40 @@ function shift(hex, target, amount) {
   return `#${mixed.map((value) => value.toString(16).padStart(2, "0")).join("")}`;
 }
 
-/* The single white parent swell: a sharp left point rising into a right-hand curling crest. */
-const SWELL_TOP = [
-  [8, 238], [88, 216], [182, 188], [286, 168], [396, 154], [500, 152],
-  [578, 160], [642, 152], [694, 128], [736, 96], [774, 70], [812, 58],
-  [846, 66], [866, 88], [868, 114], [852, 136], [824, 150], [792, 152],
-  [756, 142], [722, 122],
-];
-const SWELL_FRONT = [
-  [700, 152], [668, 180], [612, 200], [540, 210], [452, 214],
-  [352, 216], [248, 222], [140, 230], [8, 238],
-];
-const SWELL = `${curve(SWELL_TOP)} ${curve(SWELL_FRONT).replace("M", "L")} Z`;
+/* One open white swell: enters low left, rises into a compact crest, curls over and tapers. */
+const WHITE =
+  "M8,246 C74,236 132,214 190,190 C252,164 308,144 364,136 C412,129 450,134 480,150 " +
+  "C502,162 522,168 542,163 C564,157 578,138 588,116 C598,94 616,78 638,74 " +
+  "C662,70 680,86 678,106 C676,126 660,140 638,145 C620,149 602,145 588,134";
 
-/* Sculptural highlight tracing the underside of the curling lip. */
-const LIP = curve([
-  [846, 66], [866, 88], [868, 114], [852, 136], [824, 150], [792, 152],
-  [756, 142], [722, 122], [700, 152],
-]);
+/* Companion curve converging on the same tip so the crest ends in a clean taper. */
+const TAPER = "M534,178 C556,168 574,152 588,134";
 
-/* Eight closed, tapered division currents — each with its own flow, height and length. */
+/* Eight open division currents, each with its own flow, height and length. */
 const STREAMS = DIVISIONS.map((brand, index) => {
-  const base = 146 + index * 12.5;
-  const amp = 12 + (index % 3) * 4;
-  const waves = 1.05 + (index % 4) * 0.16;
-  const phase = index * 0.62;
-  const thickness = 10 + (index % 3) * 2.5;
+  const base = 148 + index * 13.5;
+  const amp = 9 + (index % 3) * 5;
+  const waves = 0.85 + (index % 4) * 0.14;
+  const phase = index * 0.7;
+  const points = [];
 
-  const top = [];
-  const bottom = [];
   for (let step = 0; step <= STEPS; step += 1) {
     const t = step / STEPS;
-    const x = -24 + (W + 48) * t;
-    const envelope = Math.sin(Math.PI * t) ** 0.55;
+    const x = -30 + (W + 60) * t;
+    const envelope = Math.sin(Math.PI * t) ** 0.7;
     const y = base + Math.sin((t * waves + phase) * Math.PI * 2) * amp * envelope;
-    const half = (thickness * envelope) / 2;
-    top.push([Number(x.toFixed(1)), Number((y - half).toFixed(1))]);
-    bottom.push([Number(x.toFixed(1)), Number((y + half).toFixed(1))]);
+    points.push([x, y]);
   }
 
   return {
     key: brand.key,
     color: brand.wave,
-    path: `${curve(top)} ${curve(bottom.reverse()).replace("M", "L")} Z`,
-    ridge: curve(top),
+    width: f(2.6 + (index % 3) * 0.5),
+    path: cubicPath(points),
   };
 });
 
-function Stream({ stream, index, hovered }) {
+function Current({ stream, index, hovered }) {
   const active = hovered === stream.key;
   const dimmed = Boolean(hovered) && !active;
   const treatment = active
@@ -91,11 +77,18 @@ function Stream({ stream, index, hovered }) {
   return (
     <motion.g
       initial={{ opacity: 0 }}
-      whileInView={{ opacity: 1 }}
+      whileInView={{ opacity: 0.96 }}
       viewport={{ once: true, amount: 0.3 }}
       transition={{ duration: 0.5, delay: 0.9 + index * 0.06, ease: "easeOut" }}
     >
-      <motion.g
+      <motion.path
+        d={stream.path}
+        fill="none"
+        stroke={`url(#nalu-${stream.key})`}
+        strokeWidth={stream.width}
+        strokeLinecap="round"
+        filter="url(#nalu-current-shadow)"
+        style={treatment}
         animate={{ x: [0, 4, -3, 0], y: [0, 1.5, -1, 0] }}
         transition={{
           duration: 11 + index * 0.5,
@@ -103,22 +96,7 @@ function Stream({ stream, index, hovered }) {
           ease: "easeInOut",
           delay: index * 0.2,
         }}
-      >
-        <path
-          d={stream.path}
-          fill={`url(#nalu-${stream.key})`}
-          opacity={0.96}
-          style={treatment}
-        />
-        <path
-          d={stream.ridge}
-          fill="none"
-          stroke="#FFFFFF"
-          strokeWidth="1"
-          strokeOpacity="0.5"
-          style={treatment}
-        />
-      </motion.g>
+      />
     </motion.g>
   );
 }
@@ -132,19 +110,27 @@ export default function NaluMark({ hovered }) {
       className="block h-auto w-full"
     >
       <defs>
-        {/* Behind the white wave at both ends, in front of it across the middle. */}
+        <filter id="nalu-current-shadow" x="-20%" y="-40%" width="140%" height="180%">
+          <feDropShadow dx="0" dy="3" stdDeviation="3" floodColor="#000000" floodOpacity="0.35" />
+        </filter>
+        <filter id="nalu-wave-glow" x="-20%" y="-40%" width="140%" height="180%">
+          <feDropShadow dx="0" dy="0" stdDeviation="6" floodColor="#FFFFFF" floodOpacity="0.25" />
+        </filter>
+
+        {/* Left and right thirds: the currents pass behind the white wave. */}
         <clipPath id="nalu-behind">
           <rect x="0" y="0" width="240" height={H} />
-          <rect x="681" y="0" width={W - 681} height={H} />
+          <rect x="570" y="0" width={W - 570} height={H} />
         </clipPath>
+        {/* Middle: the currents sweep in front of the white wave's body. */}
         <clipPath id="nalu-front">
-          <rect x="240" y="0" width="441" height={H} />
+          <rect x="240" y="0" width="330" height={H} />
         </clipPath>
 
         {STREAMS.map((stream) => (
           <linearGradient key={stream.key} id={`nalu-${stream.key}`} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor={shift(stream.color, "#FFFFFF", 0.42)} />
-            <stop offset="55%" stopColor={stream.color} />
+            <stop offset="0%" stopColor={shift(stream.color, "#FFFFFF", 0.45)} />
+            <stop offset="50%" stopColor={stream.color} />
             <stop offset="100%" stopColor={shift(stream.color, "#0F0F12", 0.45)} />
           </linearGradient>
         ))}
@@ -152,33 +138,38 @@ export default function NaluMark({ hovered }) {
 
       <g clipPath="url(#nalu-behind)">
         {STREAMS.map((stream, index) => (
-          <Stream key={stream.key} stream={stream} index={index} hovered={hovered} />
+          <Current key={stream.key} stream={stream} index={index} hovered={hovered} />
         ))}
       </g>
 
       <motion.path
-        d={SWELL}
-        fill="#FFFFFF"
+        d={WHITE}
+        fill="none"
+        stroke="#FFFFFF"
+        strokeWidth="6"
+        strokeLinecap="round"
+        filter="url(#nalu-wave-glow)"
         initial={{ opacity: 0, y: 16 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.3 }}
         transition={{ duration: 0.9, ease: "easeOut" }}
       />
       <motion.path
-        d={LIP}
+        d={TAPER}
         fill="none"
-        stroke="#D4D8DF"
+        stroke="#FFFFFF"
         strokeWidth="2.5"
+        strokeOpacity="0.7"
         strokeLinecap="round"
         initial={{ opacity: 0 }}
         whileInView={{ opacity: 1 }}
         viewport={{ once: true, amount: 0.3 }}
-        transition={{ duration: 0.9, delay: 0.35, ease: "easeOut" }}
+        transition={{ duration: 0.9, delay: 0.3, ease: "easeOut" }}
       />
 
       <g clipPath="url(#nalu-front)">
         {STREAMS.map((stream, index) => (
-          <Stream key={stream.key} stream={stream} index={index} hovered={hovered} />
+          <Current key={stream.key} stream={stream} index={index} hovered={hovered} />
         ))}
       </g>
     </svg>

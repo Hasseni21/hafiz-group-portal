@@ -6,6 +6,7 @@ import Reveal from "@/components/site/Reveal";
 import BrandLogo from "@/components/site/BrandLogo";
 import SectionHead from "@/components/site/SectionHead";
 import InquiryForm from "@/components/site/InquiryForm";
+import HeroAtmosphere from "@/components/division/HeroAtmosphere";
 import { BRANDS, IMAGES } from "@/lib/brands";
 
 export const Route = createFileRoute("/build")({
@@ -48,10 +49,11 @@ function BuildPage() {
   const brand = BRANDS.build;
 
   return (
-    <SiteShell active="/build" bg="#0F0F12" fg="#FFFFFF">
+    <SiteShell active="/build" bg="#0F0F12" fg="#FFFFFF" division={brand}>
       {/* HERO */}
       <section className="relative overflow-hidden border-b border-white/10">
-        <div className="mx-auto grid max-w-[1600px] gap-12 px-4 pb-16 pt-14 sm:px-6 lg:grid-cols-12 lg:items-center lg:px-8 lg:pb-24 lg:pt-20">
+        <HeroAtmosphere variant="build" />
+        <div className="relative mx-auto grid max-w-[1600px] gap-12 px-4 pb-16 pt-14 sm:px-6 lg:grid-cols-12 lg:items-center lg:px-8 lg:pb-24 lg:pt-20">
           <div className="lg:col-span-7">
             <span className="inline-flex items-center gap-2 border border-white/20 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-white/70">
               <span

@@ -1,16 +1,15 @@
 import { useState } from "react";
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowUpRight } from "lucide-react";
+import { createFileRoute } from "@tanstack/react-router";
 import SiteShell from "@/components/site/SiteShell";
 import Reveal from "@/components/site/Reveal";
-import BrandLogo from "@/components/site/BrandLogo";
 import SectionHead from "@/components/site/SectionHead";
 import InquiryForm from "@/components/site/InquiryForm";
 import HomeHero from "@/components/home/HomeHero";
 import OrientationStrip from "@/components/home/OrientationStrip";
 import DivisionDirectory from "@/components/home/DivisionDirectory";
+import PortfolioTimeline from "@/components/home/PortfolioTimeline";
 import ScrollProgress from "@/components/home/ScrollProgress";
-import { BRANDS, PHASES } from "@/lib/brands";
+import { BRANDS } from "@/lib/brands";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -69,6 +68,7 @@ function HomePage() {
       <HomeHero hovered={hovered} />
       <OrientationStrip />
       <DivisionDirectory hovered={hovered} setHovered={setHovered} />
+      <PortfolioTimeline />
 
       {/* THE GROUP */}
       <section className="bg-white">
@@ -129,59 +129,6 @@ function HomePage() {
                 <p className="mt-3 max-w-xs text-[13.5px] leading-relaxed text-[#0F0F12]/60">
                   {body}
                 </p>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* PHASES */}
-      <section className="border-t border-[#0F0F12]/10 bg-white">
-        <div className="mx-auto max-w-[1600px] px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
-          <Reveal>
-            <SectionHead
-              kicker="Timeline"
-              title="Four phases, in sequence on purpose."
-              lede="Two divisions open in each phase. We open companies when they are ready to be held to the same standard as the ones already running."
-            />
-          </Reveal>
-
-          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:gap-5">
-            {PHASES.map((phase, index) => (
-              <Reveal key={phase.key} delay={index * 0.06}>
-                <div className="h-full border border-[#0F0F12]/10 bg-[#F8F9FA] p-6 sm:p-8">
-                  <div className="flex items-baseline justify-between gap-4">
-                    <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#0F0F12]/45">
-                      {phase.label}
-                    </p>
-                    <p className="font-mono text-[9.5px] uppercase tracking-[0.14em] text-[#0F0F12]/35">
-                      {phase.status}
-                    </p>
-                  </div>
-
-                  <ul className="mt-7 space-y-5">
-                    {phase.items.map((brand) => (
-                      <li key={brand.key}>
-                        <Link to={brand.path} className="group flex items-center gap-4">
-                          <BrandLogo
-                            brand={brand}
-                            surface="light"
-                            className="h-9 w-24 shrink-0"
-                          />
-                          <div className="min-w-0">
-                            <p className="text-[13.5px] font-medium text-[#0F0F12]">
-                              {brand.name}
-                            </p>
-                            <p className="mt-0.5 truncate text-[12px] text-[#0F0F12]/50">
-                              {brand.market}
-                            </p>
-                          </div>
-                          <ArrowUpRight className="ml-auto h-3.5 w-3.5 shrink-0 text-[#0F0F12]/25 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:text-[#0F0F12]" />
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
               </Reveal>
             ))}
           </div>

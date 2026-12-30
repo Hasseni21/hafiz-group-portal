@@ -6,6 +6,7 @@ import BrandLogo from "@/components/site/BrandLogo";
 import SectionHead from "@/components/site/SectionHead";
 import InquiryForm from "@/components/site/InquiryForm";
 import ExperiencePromise from "./ExperiencePromise";
+import HeroAtmosphere from "./HeroAtmosphere";
 import { BRANDS, IMAGES } from "@/lib/brands";
 import { DIVISION_CONTENT } from "@/lib/divisionContent";
 
@@ -17,10 +18,11 @@ export default function DivisionPage({ divisionKey }) {
   const text = isLight ? "#0F0F12" : "#FFFFFF";
 
   return (
-    <SiteShell bg={surface} fg={text}>
+    <SiteShell bg={surface} fg={text} division={brand}>
       {/* HERO */}
       <section className="relative overflow-hidden border-b border-white/10">
-        <div className="mx-auto grid max-w-[1600px] gap-12 px-4 pb-16 pt-14 sm:px-6 lg:grid-cols-12 lg:items-center lg:px-8 lg:pb-24 lg:pt-20">
+        <HeroAtmosphere variant={divisionKey} />
+        <div className="relative mx-auto grid max-w-[1600px] gap-12 px-4 pb-16 pt-14 sm:px-6 lg:grid-cols-12 lg:items-center lg:px-8 lg:pb-24 lg:pt-20">
           <div className="lg:col-span-7">
             <span className="inline-flex items-center gap-2 border border-white/20 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-white/70">
               <span

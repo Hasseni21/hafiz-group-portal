@@ -6,6 +6,7 @@ import Reveal from "@/components/site/Reveal";
 import BrandLogo from "@/components/site/BrandLogo";
 import SectionHead from "@/components/site/SectionHead";
 import InquiryForm from "@/components/site/InquiryForm";
+import HeroAtmosphere from "@/components/division/HeroAtmosphere";
 import { BRANDS, IMAGES } from "@/lib/brands";
 
 export const Route = createFileRoute("/realty")({
@@ -41,12 +42,13 @@ function RealtyPage() {
   const brand = BRANDS.realty;
 
   return (
-    <SiteShell active="/realty" bg="#FFFFFF" fg="#0F0F12">
+    <SiteShell active="/realty" bg="#FFFFFF" fg="#0F0F12" division={brand}>
       {/* HERO */}
-      <section className="relative overflow-hidden border-b border-[#0F0F12]/10">
-        <div className="mx-auto grid max-w-[1600px] gap-12 px-4 pb-16 pt-14 sm:px-6 lg:grid-cols-12 lg:items-center lg:px-8 lg:pb-24 lg:pt-20">
+      <section className="relative overflow-hidden border-b border-white/10">
+        <HeroAtmosphere variant="realty" />
+        <div className="relative mx-auto grid max-w-[1600px] gap-12 px-4 pb-16 pt-14 sm:px-6 lg:grid-cols-12 lg:items-center lg:px-8 lg:pb-24 lg:pt-20">
           <div className="lg:col-span-7">
-            <span className="inline-flex items-center gap-2 border border-[#0F0F12]/15 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-[#0F0F12]/60">
+            <span className="inline-flex items-center gap-2 border border-white/20 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-white/70">
               <span
                 className="h-1.5 w-1.5 rounded-full"
                 style={{ backgroundColor: brand.accent }}
@@ -54,15 +56,15 @@ function RealtyPage() {
               {brand.phase}
             </span>
 
-            <BrandLogo brand={brand} surface="light" className="mt-8 h-20 w-52 sm:h-24 sm:w-64" />
+            <BrandLogo brand={brand} surface="dark" className="mt-8 h-20 w-52 sm:h-24 sm:w-64" />
 
-            <h1 className="mt-8 font-display text-[clamp(2.3rem,5.6vw,4.4rem)] font-light leading-[1.0] tracking-[-0.035em] text-[#0F0F12]">
+            <h1 className="mt-8 font-display text-[clamp(2.3rem,5.6vw,4.4rem)] font-light leading-[1.0] tracking-[-0.035em] text-white">
               Property, held to
               <br />
               <span className="font-semibold">a longer horizon.</span>
             </h1>
 
-            <p className="mt-6 max-w-xl text-[15px] leading-[1.75] text-[#0F0F12]/65">
+            <p className="mt-6 max-w-xl text-[15px] leading-[1.75] text-white/65">
               Hafiz Realty will handle brokerage and asset stewardship across the group's real
               estate interests — and for a small number of clients who want the same discipline.
             </p>
@@ -78,13 +80,13 @@ function RealtyPage() {
               </a>
               <a
                 href="#services"
-                className="inline-flex items-center gap-2 border border-[#0F0F12]/20 px-6 py-3.5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#0F0F12] transition-colors hover:border-[#0F0F12]"
+                className="inline-flex items-center gap-2 border border-white/25 px-6 py-3.5 font-mono text-[11px] uppercase tracking-[0.18em] text-white transition-colors hover:border-white"
               >
                 Planned services
               </a>
             </div>
 
-            <p className="mt-8 border-l pl-5 font-mono text-[10px] uppercase leading-relaxed tracking-[0.16em] text-[#0F0F12]/40" style={{ borderColor: `${brand.accent}55` }}>
+            <p className="mt-8 border-l pl-5 font-mono text-[10px] uppercase leading-relaxed tracking-[0.16em] text-white/40" style={{ borderColor: `${brand.accent}88` }}>
               Phase II · Not yet licensed for client work
             </p>
           </div>

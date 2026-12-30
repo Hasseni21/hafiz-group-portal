@@ -8,6 +8,7 @@ import NaluLines from "@/components/site/NaluLines";
 import NaluDivider from "@/components/site/NaluDivider";
 import InquiryForm from "@/components/site/InquiryForm";
 import CapabilityButton from "@/components/site/CapabilityButton";
+import HeroAtmosphere from "@/components/division/HeroAtmosphere";
 import { BRANDS, IMAGES } from "@/lib/brands";
 import {
   BUYERS,
@@ -37,17 +38,18 @@ function FederalPage() {
   const brand = BRANDS.federal;
 
   return (
-    <SiteShell bg="#1E0B24" fg="#FFFFFF">
+    <SiteShell bg="#1E0B24" fg="#FFFFFF" division={brand}>
       {/* HERO */}
       <section className="relative overflow-hidden border-b border-white/10">
+        <HeroAtmosphere variant="federal" />
         <div className="absolute inset-0" aria-hidden="true">
           <Image
             src={IMAGES.federal}
             alt=""
             fittingType="fill"
-            className="h-full w-full opacity-[0.22]"
+            className="h-full w-full opacity-[0.18]"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#1E0B24]/75 via-[#1E0B24]/90 to-[#1E0B24]" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#1E0B24]/45 via-[#1E0B24]/70 to-[#1E0B24]" />
         </div>
 
         <div className="relative mx-auto grid max-w-[1600px] gap-12 px-4 pb-20 pt-14 sm:px-6 lg:grid-cols-12 lg:px-8 lg:pb-24 lg:pt-20">

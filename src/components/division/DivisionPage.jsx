@@ -5,6 +5,7 @@ import Reveal from "@/components/site/Reveal";
 import BrandLogo from "@/components/site/BrandLogo";
 import SectionHead from "@/components/site/SectionHead";
 import InquiryForm from "@/components/site/InquiryForm";
+import ExperiencePromise from "./ExperiencePromise";
 import { BRANDS, IMAGES } from "@/lib/brands";
 import { DIVISION_CONTENT } from "@/lib/divisionContent";
 
@@ -196,6 +197,47 @@ export default function DivisionPage({ divisionKey }) {
           </div>
         </div>
       </section>
+
+      {/* EXPERIENCE */}
+      <section className="border-t border-white/10">
+        <div className="mx-auto grid max-w-[1600px] gap-12 px-4 py-16 sm:px-6 lg:grid-cols-12 lg:px-8 lg:py-24">
+          <div className="lg:col-span-5">
+            <Reveal>
+              <p
+                className="font-mono text-[10px] uppercase tracking-[0.24em]"
+                style={{ color: brand.accent }}
+              >
+                The experience
+              </p>
+              <h2 className="mt-5 font-display text-[clamp(1.7rem,3.2vw,2.5rem)] font-light leading-[1.1] tracking-[-0.03em]">
+                {content.experience.title}
+              </h2>
+              <div className="mt-6 space-y-4">
+                {content.experience.body.map((paragraph, index) => (
+                  <p key={index} className="text-[14px] leading-[1.75] text-white/55">
+                    {paragraph}
+                  </p>
+                ))}
+              </div>
+            </Reveal>
+          </div>
+
+          <div className="lg:col-span-6 lg:col-start-7">
+            {content.experience.points.map(([label, body], index) => (
+              <Reveal key={label} delay={index * 0.07}>
+                <div className="border-t border-white/10 py-6">
+                  <p className="font-mono text-[9.5px] uppercase tracking-[0.18em] text-white/35">
+                    {label}
+                  </p>
+                  <p className="mt-2.5 text-[14px] leading-[1.7] text-white/70">{body}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <ExperiencePromise accent={brand.accent} />
 
       {/* INQUIRY */}
       <section id="inquiry" style={{ backgroundColor: surface }}>

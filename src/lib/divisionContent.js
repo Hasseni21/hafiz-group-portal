@@ -13,6 +13,27 @@ export const DIVISION_CONTENT = {
       label: "Community focus",
       body: "Honolulu first, then neighbor-island and Pacific markets where the group already operates. Walkable, low-rise, and built for households that live here year-round.",
     },
+    experience: {
+      title: "A landlord people are glad to have.",
+      body: [
+        "Renting well is mostly unglamorous work: answering quickly, fixing properly, and not treating a maintenance request as a negotiation. Most residents have been trained to expect the opposite — so the bar for being remarkable here is simply being reliable and decent.",
+        "Our positioning is specific: well-built, well-kept homes at a fair rent, run by one accountable manager per property. We would rather a resident stay five years and recommend us to a friend than fill a unit quickly and lose them at the first renewal.",
+      ],
+      points: [
+        [
+          "Positioning",
+          "Small, well-built communities in Honolulu — not a scattered portfolio competing on price.",
+        ],
+        [
+          "Experience",
+          "One named manager per property, a maintenance standard in writing, and a response time we publish.",
+        ],
+        [
+          "Retention",
+          "Renewals start a conversation, not a rent letter. Residents who stay are the whole business model.",
+        ],
+      ],
+    },
     items: [
       ["Community development", "Ground-up residential development and adaptive reuse of existing buildings."],
       ["Long-term rentals", "Held and operated by the group rather than sold on completion."],
@@ -34,10 +55,10 @@ export const DIVISION_CONTENT = {
   dining: {
     brand: "dining",
     kicker: "Restaurants & food service",
-    titleLines: ["Neighborhood rooms,", "run properly."],
+    titleLines: ["Neighborhood tables,", "run properly."],
     lede: "Hafiz Dining will operate a small number of restaurants and food-service concepts — places with a regular clientele, run by people who are in the room every service.",
     overview: [
-      "A restaurant is an operating business before it is a brand. Hafiz Dining is built around the operating side: consistent food cost, a schedule that respects the team, and a room that looks the same on a Tuesday as it does on a Saturday.",
+      "A restaurant is an operating business before it is a brand. Hafiz Dining is built around the operating side: consistent food cost, a schedule that respects the team, and an experience that is the same on a Tuesday as it is on a Saturday.",
       "We start with a handful of concepts rather than a portfolio, and we keep each one small enough that the person accountable for it knows every guest by sight.",
     ],
     distinction: null,
@@ -45,8 +66,29 @@ export const DIVISION_CONTENT = {
       label: "Concept focus",
       body: "Full-service neighborhood restaurants and a fast-casual format, in Honolulu locations the group controls or can hold long term.",
     },
+    experience: {
+      title: "A table people return to.",
+      body: [
+        "Restaurants are won on the second visit, not the first. Anyone can open a beautiful room; very few can make a Tuesday feel like a Saturday. That consistency — the food, the greeting, the pacing, the price — is the product we are actually building.",
+        "Our positioning is a neighborhood table: a defined menu executed properly, at a price a local can afford twice a month, run by people who are in the room every service. No rotating cast, no menu chasing a trend, and no charge for the things that should simply be included.",
+      ],
+      points: [
+        [
+          "Positioning",
+          "A neighborhood table — defined menu, fair price, built for twice a month rather than a special occasion.",
+        ],
+        [
+          "Experience",
+          "Greeted, seated and served by people who work there every service, not a rotating roster.",
+        ],
+        [
+          "Retention",
+          "Regulars are the model. We would rather have a full Tuesday than a viral Saturday.",
+        ],
+      ],
+    },
     items: [
-      ["Full-service restaurants", "Neighborhood rooms with a defined menu and a regular clientele."],
+      ["Full-service restaurants", "Neighborhood tables with a defined menu and a regular clientele."],
       ["Fast-casual concepts", "Small-footprint formats built to repeat without losing the food."],
       ["Catering & private events", "Off-premise service for the group's other divisions and outside clients."],
     ],
@@ -76,6 +118,27 @@ export const DIVISION_CONTENT = {
     focus: {
       label: "Pacific focus",
       body: "Boutique properties in Honolulu and Pacific markets with year-round demand, where the group can own the building and run the operation.",
+    },
+    experience: {
+      title: "A hotel that remembers you.",
+      body: [
+        "Most hospitality failures are small and avoidable: a room that is not ready, a request that goes nowhere, a rate that changes without explanation. We intend to be known for the opposite — the boring reliability that stops a guest looking for alternatives.",
+        "Our positioning is small, Pacific and personal: properties where the group owns the building and runs the operation, so the person responsible for your stay is the same person responsible for the asset. Guests come back because they were looked after, not because they were marketed to.",
+      ],
+      points: [
+        [
+          "Positioning",
+          "Boutique Pacific properties the group owns and operates — not a flag with a distant management company.",
+        ],
+        [
+          "Experience",
+          "Written service standards for every shift, so a good stay never depends on who happens to be working.",
+        ],
+        [
+          "Retention",
+          "Direct relationships and return stays over discount-driven volume — a guest who rebooks costs us nothing to earn.",
+        ],
+      ],
     },
     items: [
       ["Boutique lodging", "Small-format hotels and guest suites with a defined point of view."],
@@ -109,6 +172,27 @@ export const DIVISION_CONTENT = {
     focus: {
       label: "Honolulu & Pacific portfolio focus",
       body: "Commercial and mixed-use assets in Honolulu and Pacific markets the group already operates in — properties held long term, leased to tenants who intend to stay, and maintained on a written capital plan.",
+    },
+    experience: {
+      title: "A landlord tenants recommend.",
+      body: [
+        "Commercial tenants rarely move for a better view. They move because a roof leaked for a month, a service charge was unclear, or nobody answered. Being a good landlord is a positioning decision, and it is the one we are making.",
+        "Our positioning is long-hold, well-kept, transparently run space for tenants who intend to stay: clear leases, planned maintenance, and one accountable asset manager per building — the sort of thing that keeps occupancy high without re-leasing costs eating the return.",
+      ],
+      points: [
+        [
+          "Positioning",
+          "Long-hold commercial and mixed-use space in Honolulu — held and maintained rather than traded.",
+        ],
+        [
+          "Experience",
+          "One accountable asset manager per building, published service standards, leases administered in house.",
+        ],
+        [
+          "Retention",
+          "Renewals planned a year ahead. Tenant retention is the return, not a footnote in it.",
+        ],
+      ],
     },
     items: [
       ["Portfolio holdings", "Long-term ownership of commercial and mixed-use assets, held rather than traded."],

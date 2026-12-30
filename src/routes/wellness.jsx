@@ -6,6 +6,7 @@ import Reveal from "@/components/site/Reveal";
 import BrandLogo from "@/components/site/BrandLogo";
 import SectionHead from "@/components/site/SectionHead";
 import InquiryForm from "@/components/site/InquiryForm";
+import ExperiencePromise from "@/components/division/ExperiencePromise";
 import { BRANDS, IMAGES } from "@/lib/brands";
 
 export const Route = createFileRoute("/wellness")({
@@ -50,6 +51,25 @@ const FRANCHISEE_SUPPORT = [
   "Ongoing performance reviews with the group",
 ];
 
+const STUDIOS = [
+  [
+    "Amenity rich, not exclusive",
+    "Recovery space, showers, a quiet room, childcare hours and real coaching included in the membership — not sold back to you as an upgrade. Comfort should never be a premium tier.",
+  ],
+  [
+    "Inclusive by design",
+    "Every age, every body, every starting point. No mirror-wall intimidation, no dress code, no minimum fitness required to belong here.",
+  ],
+  [
+    "Comfortable, not 'luxury'",
+    "We are wary of that word; it usually means expensive and exclusive. We want the other thing: a place that feels genuinely good to walk into and that anyone in the neighborhood can join.",
+  ],
+  [
+    "The way out is as good as the way in",
+    "Month-to-month, no retention tricks, no fees invented at cancellation. If someone leaves, they should leave feeling well treated.",
+  ],
+];
+
 function WellnessPage() {
   const brand = BRANDS.wellness;
 
@@ -77,7 +97,9 @@ function WellnessPage() {
 
             <p className="mt-6 max-w-xl text-[15px] leading-[1.75] text-[#0F0F12]/65">
               Hafiz Wellness LLC is building a franchised fitness model: a compact studio, a defined
-              operating playbook, and a brand a franchisee can actually run.
+              operating playbook, and a brand a franchisee can actually run. The group will also
+              open studios of its own — amenity-rich, inclusive, and built around how members feel
+              walking out.
             </p>
 
             <div className="mt-9 flex flex-wrap items-center gap-3">
@@ -191,6 +213,42 @@ function WellnessPage() {
         </div>
       </section>
 
+      {/* COMPANY-OWNED STUDIOS */}
+      <section id="studios" className="bg-[#F6F5F2]">
+        <div className="mx-auto grid max-w-[1600px] gap-12 px-4 py-16 sm:px-6 lg:grid-cols-12 lg:px-8 lg:py-24">
+          <div className="lg:col-span-5">
+            <Reveal>
+              <SectionHead
+                accent={brand.accent}
+                kicker="Beyond franchising"
+                title="We are opening our own studios, too."
+                lede="Franchising is how the model scales. It is not the whole plan — the group intends to open and operate company-owned studios, the rooms where the standard gets set before anyone else is asked to follow it."
+              />
+            </Reveal>
+            <Reveal delay={0.1}>
+              <p
+                className="mt-8 border-l-2 pl-5 text-[13.5px] leading-relaxed text-[#0F0F12]/55"
+                style={{ borderColor: brand.accent }}
+              >
+                Company-owned studios will run on the same playbook as franchisees — same
+                standards, same training, no exceptions for the flagship.
+              </p>
+            </Reveal>
+          </div>
+
+          <div className="lg:col-span-6 lg:col-start-7">
+            {STUDIOS.map(([title, body], index) => (
+              <Reveal key={title} delay={index * 0.07}>
+                <div className="border-t border-[#0F0F12]/10 py-6">
+                  <h3 className="font-display text-base font-medium tracking-[-0.01em]">{title}</h3>
+                  <p className="mt-2.5 text-[13.5px] leading-relaxed text-[#0F0F12]/60">{body}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* DARK BAND */}
       <section className="bg-[#0E4A45] text-white">
         <div className="mx-auto max-w-[1600px] px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
@@ -216,6 +274,8 @@ function WellnessPage() {
           </div>
         </div>
       </section>
+
+      <ExperiencePromise accent={brand.accent} />
 
       {/* INQUIRY */}
       <section id="inquiry" className="bg-[#F6F5F2]">

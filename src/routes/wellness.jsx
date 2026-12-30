@@ -7,6 +7,7 @@ import BrandLogo from "@/components/site/BrandLogo";
 import SectionHead from "@/components/site/SectionHead";
 import InquiryForm from "@/components/site/InquiryForm";
 import ExperiencePromise from "@/components/division/ExperiencePromise";
+import PerformanceArchitecture from "@/components/division/PerformanceArchitecture";
 import HeroAtmosphere from "@/components/division/HeroAtmosphere";
 import { BRANDS, IMAGES } from "@/lib/brands";
 
@@ -146,6 +147,8 @@ function WellnessPage() {
           </div>
         </div>
       </section>
+
+      <PerformanceArchitecture />
 
       {/* MODEL */}
       <section id="model" className="bg-[#F6F5F2]">

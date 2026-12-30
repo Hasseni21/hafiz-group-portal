@@ -7,6 +7,7 @@ import BrandLogo from "@/components/site/BrandLogo";
 import SectionHead from "@/components/site/SectionHead";
 import InquiryForm from "@/components/site/InquiryForm";
 import HeroAtmosphere from "@/components/division/HeroAtmosphere";
+import RealtyLedger from "@/components/division/RealtyLedger";
 import { BRANDS, IMAGES } from "@/lib/brands";
 
 export const Route = createFileRoute("/realty")({
@@ -115,6 +116,8 @@ function RealtyPage() {
           </div>
         </div>
       </section>
+
+      <RealtyLedger />
 
       {/* SERVICES */}
       <section id="services" className="bg-[#F4F5F6]">

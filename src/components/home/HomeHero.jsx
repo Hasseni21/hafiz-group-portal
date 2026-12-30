@@ -145,7 +145,9 @@ export default function HomeHero({ hovered }) {
 
       <div className="relative mx-auto max-w-[1600px] px-4 pb-10 sm:px-6 lg:px-8">
         <div className="flex items-end justify-between gap-8 border-t border-white/10 pt-8">
-          <NaluMark hovered={hovered} />
+          <div className="w-full max-w-[920px]">
+            <NaluMark hovered={hovered} />
+          </div>
           <p className="hidden max-w-[210px] pb-1 text-right font-mono text-[9.5px] uppercase leading-relaxed tracking-[0.16em] text-white/30 sm:block">
             Nalu — the Pacific wave carried by all eight companies
           </p>

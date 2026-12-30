@@ -5,6 +5,7 @@ import Reveal from "@/components/site/Reveal";
 import BrandLogo from "@/components/site/BrandLogo";
 import SectionHead from "@/components/site/SectionHead";
 import InquiryForm from "@/components/site/InquiryForm";
+import NaluDivider from "@/components/site/NaluDivider";
 import ExperiencePromise from "./ExperiencePromise";
 import HeroAtmosphere from "./HeroAtmosphere";
 import { BRANDS, IMAGES } from "@/lib/brands";
@@ -75,6 +76,11 @@ export default function DivisionPage({ divisionKey }) {
           <div className="lg:col-span-5">
             <Reveal delay={0.1}>
               <div className="relative">
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -left-14 -top-14 h-40 w-40 rounded-full"
+                  style={{ background: `radial-gradient(circle, ${brand.accent}14 0%, transparent 70%)` }}
+                />
                 <Image
                   src={IMAGES[divisionKey]}
                   alt={content.imageAlt}
@@ -125,14 +131,19 @@ export default function DivisionPage({ divisionKey }) {
             )}
 
             <Reveal delay={0.16}>
-              <div className="mt-10 border border-white/10 bg-white/[0.03] p-6 sm:p-7">
+              <div className="relative mt-10 overflow-hidden border border-white/10 bg-white/[0.03] p-6 transition-colors duration-300 hover:border-white/25 sm:p-7">
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -right-20 -top-20 h-56 w-56 rounded-full"
+                  style={{ background: `radial-gradient(circle, ${brand.accent}14 0%, transparent 70%)` }}
+                />
                 <p
-                  className="font-mono text-[10px] uppercase tracking-[0.2em]"
+                  className="relative font-mono text-[10px] uppercase tracking-[0.2em]"
                   style={{ color: brand.accent }}
                 >
                   {content.focus.label}
                 </p>
-                <p className="mt-3 max-w-2xl text-[14px] leading-[1.7] text-white/60">
+                <p className="relative mt-3 max-w-2xl text-[14px] leading-[1.7] text-white/60">
                   {content.focus.body}
                 </p>
               </div>
@@ -140,6 +151,8 @@ export default function DivisionPage({ divisionKey }) {
           </div>
         </div>
       </section>
+
+      <NaluDivider top={surface} bottom={surface} accent={brand.accent} />
 
       {/* SCOPE */}
       <section id="scope" className="bg-white/[0.02]">
@@ -157,7 +170,7 @@ export default function DivisionPage({ divisionKey }) {
           <div className="mt-12 grid gap-px border-t border-white/10 sm:grid-cols-3">
             {content.items.map(([title, body], index) => (
               <Reveal key={title} delay={index * 0.07}>
-                <div className="h-full border-b border-white/10 py-8 sm:pr-8">
+                <div className="h-full border-b border-white/10 py-8 transition-colors duration-300 hover:border-white/30 sm:pr-8">
                   <span className="font-mono text-[10px] tracking-[0.2em] text-white/30">
                     0{index + 1}
                   </span>

@@ -7,6 +7,7 @@ import BrandLogo from "@/components/site/BrandLogo";
 import SectionHead from "@/components/site/SectionHead";
 import InquiryForm from "@/components/site/InquiryForm";
 import HeroAtmosphere from "@/components/division/HeroAtmosphere";
+import BuildPipeline from "@/components/division/BuildPipeline";
 import { BRANDS, IMAGES } from "@/lib/brands";
 
 export const Route = createFileRoute("/build")({
@@ -127,6 +128,8 @@ function BuildPage() {
           </div>
         </div>
       </section>
+
+      <BuildPipeline />
 
       {/* SCOPE */}
       <section id="scope" className="bg-[#141418]">

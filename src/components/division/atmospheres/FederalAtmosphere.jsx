@@ -12,7 +12,7 @@ export default function FederalAtmosphere() {
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(78% 58% at 86% 4%, rgba(75,29,82,0.12) 0%, rgba(75,29,82,0.05) 32%, rgba(75,29,82,0) 58%)",
+            "radial-gradient(78% 58% at 86% 4%, rgba(94,37,104,0.18) 0%, rgba(94,37,104,0.07) 32%, rgba(94,37,104,0) 58%)",
         }}
       />
       <svg

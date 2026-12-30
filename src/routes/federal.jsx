@@ -74,7 +74,11 @@ function FederalPage() {
           </div>
 
           <div className="lg:col-span-5">
-            <div className="border border-white/15 bg-white/[0.04] p-6 backdrop-blur-sm sm:p-8 lg:sticky lg:top-24">
+            <div className="relative overflow-hidden border border-[#8A4F94]/45 bg-[#211329]/90 p-6 backdrop-blur-sm sm:p-8 lg:sticky lg:top-24">
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 top-0 h-px bg-[#8A4F94]"
+              />
               <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/45">
                 Capability statement · PDF
               </p>
@@ -141,7 +145,7 @@ function FederalPage() {
             {COMPETENCIES.map(([title, body], index) => (
               <Reveal key={title} delay={index * 0.06}>
                 <div className="h-full border-b border-white/10 py-8 sm:pr-8">
-                  <span className="font-mono text-[10px] tracking-[0.2em] text-white/30">
+                  <span className="font-mono text-[10px] tracking-[0.2em] text-[#A86BB3]">
                     0{index + 1}
                   </span>
                   <h3 className="mt-3 font-display text-[15px] font-medium tracking-[-0.01em] text-white">
@@ -217,7 +221,7 @@ function FederalPage() {
               {NAICS.map(([code, label], index) => (
                 <Reveal key={code} delay={index * 0.04}>
                   <div className="flex items-baseline gap-5 border-b border-white/10 py-4">
-                    <span className="font-mono text-[11px] tracking-[0.08em] text-white/80">
+                    <span className="border border-[#A86BB3]/40 px-2 py-0.5 font-mono text-[11px] tracking-[0.08em] text-[#A86BB3]">
                       {code}
                     </span>
                     <span className="text-[13.5px] text-white/55">{label}</span>

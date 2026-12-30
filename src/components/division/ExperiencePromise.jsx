@@ -17,8 +17,13 @@ const PRINCIPLES = [
 
 export default function ExperiencePromise({ accent = "#FFFFFF" }) {
   return (
-    <section className="bg-[#0F0F12] text-white">
-      <div className="mx-auto max-w-[1600px] px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+    <section className="relative overflow-hidden bg-[#0F0F12] text-white">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-24 -top-24 h-[420px] w-[420px] rounded-full"
+        style={{ background: `radial-gradient(circle, ${accent}14 0%, transparent 70%)` }}
+      />
+      <div className="relative mx-auto max-w-[1600px] px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-6">
             <Reveal>

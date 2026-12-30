@@ -7,11 +7,11 @@ const ORIENTATION = [
   ],
   [
     "What we run",
-    "Four companies across federal services, wellness, construction and real estate.",
+    "Eight companies across federal services, wellness, construction, real estate, housing, dining and hospitality.",
   ],
   [
     "Where we are",
-    "Honolulu, Hawaiʻi. Two companies launch January 2027; two follow in Phase II.",
+    "Honolulu, Hawaiʻi. Two companies launch January 2027; the rest follow in Phases II to IV.",
   ],
 ];
 

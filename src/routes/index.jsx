@@ -1,4 +1,6 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { useState } from "react";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowUpRight } from "lucide-react";
 import SiteShell from "@/components/site/SiteShell";
 import Reveal from "@/components/site/Reveal";
 import BrandLogo from "@/components/site/BrandLogo";
@@ -8,7 +10,7 @@ import HomeHero from "@/components/home/HomeHero";
 import OrientationStrip from "@/components/home/OrientationStrip";
 import DivisionDirectory from "@/components/home/DivisionDirectory";
 import ScrollProgress from "@/components/home/ScrollProgress";
-import { BRANDS } from "@/lib/brands";
+import { BRANDS, PHASES } from "@/lib/brands";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -17,7 +19,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Hafiz Group LLC is a privately held parent holding company in Honolulu, Hawaiʻi, building and scaling operating companies in federal contracting, fitness franchising, construction and real estate.",
+          "Hafiz Group LLC is a privately held parent holding company in Honolulu, Hawaiʻi, building and scaling eight operating companies across four phases in federal contracting, fitness franchising, construction and real estate.",
       },
     ],
   }),
@@ -58,22 +60,15 @@ const PRINCIPLES = [
   ],
 ];
 
-const PHASE_ONE = [
-  [BRANDS.federal, "Federal contracting"],
-  [BRANDS.wellness, "Fitness franchising"],
-];
-const PHASE_TWO = [
-  [BRANDS.build, "General contracting & development"],
-  [BRANDS.realty, "Acquisitions & asset management"],
-];
-
 function HomePage() {
+  const [hovered, setHovered] = useState(null);
+
   return (
     <SiteShell bg="#F8F9FA" fg="#0F0F12">
       <ScrollProgress />
-      <HomeHero />
+      <HomeHero hovered={hovered} />
       <OrientationStrip />
-      <DivisionDirectory />
+      <DivisionDirectory hovered={hovered} setHovered={setHovered} />
 
       {/* THE GROUP */}
       <section className="bg-white">
@@ -87,7 +82,7 @@ function HomePage() {
             <Reveal>
               <h2 className="max-w-3xl font-display text-[clamp(1.8rem,3.6vw,3rem)] font-light leading-[1.08] tracking-[-0.03em]">
                 We are not a portfolio of unrelated bets. We are one company that happens to
-                operate four.
+                operate eight.
               </h2>
             </Reveal>
             <div className="mt-8 grid gap-6 sm:grid-cols-2">
@@ -146,65 +141,49 @@ function HomePage() {
           <Reveal>
             <SectionHead
               kicker="Timeline"
-              title="Two phases, in sequence on purpose."
-              lede="We open companies when they are ready to be held to the same standard as the ones already running."
+              title="Four phases, in sequence on purpose."
+              lede="Two divisions open in each phase. We open companies when they are ready to be held to the same standard as the ones already running."
             />
           </Reveal>
 
-          <div className="mt-12 grid gap-4 lg:grid-cols-2 lg:gap-5">
-            <Reveal>
-              <div className="h-full border border-[#0F0F12]/10 bg-[#F8F9FA] p-6 sm:p-8">
-                <div className="flex items-center justify-between">
-                  <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#0F0F12]/45">
-                    Phase I
-                  </p>
-                  <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#0F0F12]/45">
-                    Active & launching
-                  </p>
-                </div>
-                <h3 className="mt-5 font-display text-2xl font-light tracking-[-0.02em]">
-                  Launching January 2027
-                </h3>
-                <ul className="mt-8 space-y-6">
-                  {PHASE_ONE.map(([brand, label]) => (
-                    <li key={brand.key} className="flex items-center gap-4">
-                      <BrandLogo brand={brand} surface="light" className="h-10 w-24 shrink-0" />
-                      <div>
-                        <p className="text-[13.5px] font-medium text-[#0F0F12]">{brand.name}</p>
-                        <p className="mt-0.5 text-[12.5px] text-[#0F0F12]/50">{label}</p>
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </Reveal>
+          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:gap-5">
+            {PHASES.map((phase, index) => (
+              <Reveal key={phase.key} delay={index * 0.06}>
+                <div className="h-full border border-[#0F0F12]/10 bg-[#F8F9FA] p-6 sm:p-8">
+                  <div className="flex items-baseline justify-between gap-4">
+                    <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#0F0F12]/45">
+                      {phase.label}
+                    </p>
+                    <p className="font-mono text-[9.5px] uppercase tracking-[0.14em] text-[#0F0F12]/35">
+                      {phase.status}
+                    </p>
+                  </div>
 
-            <Reveal delay={0.1}>
-              <div className="h-full border border-white/10 bg-[#0F0F12] p-6 text-white sm:p-8">
-                <div className="flex items-center justify-between">
-                  <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/40">
-                    Phase II
-                  </p>
-                  <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/40">
-                    Future-state expansion
-                  </p>
+                  <ul className="mt-7 space-y-5">
+                    {phase.items.map((brand) => (
+                      <li key={brand.key}>
+                        <Link to={brand.path} className="group flex items-center gap-4">
+                          <BrandLogo
+                            brand={brand}
+                            surface="light"
+                            className="h-9 w-24 shrink-0"
+                          />
+                          <div className="min-w-0">
+                            <p className="text-[13.5px] font-medium text-[#0F0F12]">
+                              {brand.name}
+                            </p>
+                            <p className="mt-0.5 truncate text-[12px] text-[#0F0F12]/50">
+                              {brand.market}
+                            </p>
+                          </div>
+                          <ArrowUpRight className="ml-auto h-3.5 w-3.5 shrink-0 text-[#0F0F12]/25 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:text-[#0F0F12]" />
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-                <h3 className="mt-5 font-display text-2xl font-light tracking-[-0.02em]">
-                  In development
-                </h3>
-                <ul className="mt-8 space-y-6">
-                  {PHASE_TWO.map(([brand, label]) => (
-                    <li key={brand.key} className="flex items-center gap-4">
-                      <BrandLogo brand={brand} surface="dark" className="h-10 w-24 shrink-0" />
-                      <div>
-                        <p className="text-[13.5px] font-medium text-white">{brand.name}</p>
-                        <p className="mt-0.5 text-[12.5px] text-white/45">{label}</p>
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </Reveal>
+              </Reveal>
+            ))}
           </div>
         </div>
       </section>
@@ -247,7 +226,13 @@ function HomePage() {
             brand={BRANDS.group}
             heading="Tell us what you need."
             lede="Whether you are a contracting officer, a prospective franchisee, or someone who wants to know what Hafiz Group actually does — this reaches the principals directly."
-            interests={["Federal services", "Franchising", "Construction", "Real estate", "General"]}
+            interests={[
+              "Federal services",
+              "Franchising",
+              "Construction",
+              "Real estate",
+              "General",
+            ]}
           />
         </div>
       </section>

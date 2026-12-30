@@ -31,7 +31,7 @@ export default function FederalAtmosphere() {
               d={d}
               fill="none"
               stroke="#8A4F94"
-              strokeOpacity="0.22"
+              strokeOpacity="0.26"
               strokeWidth="1.4"
             />
           ))}

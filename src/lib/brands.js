@@ -1,4 +1,3 @@
-const LOGO_BASE = "https://media.base44.com/images/public/user_693deaa4aea684e1f2b0b919/";
 const UPLOAD_BASE =
   "https://base44.app/api/apps/6b34c71c83c89d6316fece94/files/mp/public/6b34c71c83c89d6316fece94/";
 
@@ -25,9 +24,7 @@ export const BRANDS = {
     surface: "#0F0F12",
     tagline:
       "The holding company: capital, standards and shared services behind eight operating companies.",
-    logoLight: LOGO_BASE + "bc467a3f1e032bcedcde84366e1d4d1e_Hafiz_Group_Logo_Light.png",
-    logoInverted:
-      LOGO_BASE + "0efcf73dd792b8c6d2b6929c7f5f7fc9_Hafiz_Group_Logo_Inverted_DarkBG.png",
+    logo: UPLOAD_BASE + "b598426f9d466f267e2287e323114274_hafiz-group-white.svg",
   },
   federal: {
     key: "federal",
@@ -39,15 +36,13 @@ export const BRANDS = {
     market: "Federal contracting",
     accent: "#4B1D52",
     cta: "#B98BD4",
-    ctaText: "#1E0B24",
-    dot: "#B98BD4",
+    ctaText: "#121215",
+    dot: "#8A4F94",
     wave: "#8A4F94",
-    surface: "#1E0B24",
+    surface: "#121215",
     tagline:
       "Agile technical program management, enterprise SaaS deployment and mission support for federal, defense and state agencies.",
-    logoLight: LOGO_BASE + "de9f1ff5284e9ad3c88e6dc67f0aee0d_Hafiz_Federal_Logo_Light.png",
-    logoInverted:
-      LOGO_BASE + "52f40b7b19ea5f508533981d250f91aa_Hafiz_Federal_Logo_Inverted_DarkBG.png",
+    logo: UPLOAD_BASE + "c3fdafd3180a030aef80558234d96fae_hafiz-federal-white.svg",
   },
   wellness: {
     key: "wellness",
@@ -65,9 +60,7 @@ export const BRANDS = {
     surface: "#0E4A45",
     tagline:
       "A compact studio format and an owner-operated franchise model built to repeat.",
-    logoLight: LOGO_BASE + "911f2b7b75125728c396c1b7c2bc1b39_Hafiz_Wellness_Logo_Light.png",
-    logoInverted:
-      LOGO_BASE + "bfe2b856763581df815f0b2e2b572096_Hafiz_Wellness_Logo_Inverted_DarkBG.png",
+    logo: UPLOAD_BASE + "62175846f572b29249818ee80ac35af6_hafiz-wellness-white.svg",
   },
   build: {
     key: "build",
@@ -85,9 +78,7 @@ export const BRANDS = {
     surface: "#0F0F12",
     tagline:
       "Commercial construction and renovation — a trades-led arm in development for Phase II.",
-    logoLight: LOGO_BASE + "fc17d21c5fcfcbc83de904cd51ae2711_Hafiz_Build_Logo_Light.png",
-    logoInverted:
-      LOGO_BASE + "aeb33fba49b2ba2df1f345fbe392e063_Hafiz_Build_Logo_Inverted_DarkBG.png",
+    logo: UPLOAD_BASE + "fb979b69b279a3d15b27dc37f74657d3_hafiz-build-white.svg",
   },
   realty: {
     key: "realty",
@@ -104,9 +95,7 @@ export const BRANDS = {
     wave: "#647E96",
     surface: "#2C3E50",
     tagline: "Brokerage and long-horizon asset stewardship for the group and its clients.",
-    logoLight: LOGO_BASE + "138e9bf80d311ef33565323a84b54d0e_Hafiz_Realty_Logo_Light.png",
-    logoInverted:
-      LOGO_BASE + "4891120f158d0b5de9a896082b6a5cae_Hafiz_Realty_Logo_Inverted_DarkBG.png",
+    logo: UPLOAD_BASE + "0ccd79091d3e6523eccca65f49158922_hafiz-realty-white.svg",
   },
   living: {
     key: "living",
@@ -124,8 +113,7 @@ export const BRANDS = {
     surface: "#171A16",
     tagline:
       "Residential communities developed and cared for over the long term, not sold and forgotten.",
-    logoLight: UPLOAD_BASE + "dc45c9cf6ac7322fcfcee8c49f0bbde0_Light.png",
-    logoInverted: UPLOAD_BASE + "87e2cd380933f2121f52f8b0a35f5a12_DarkBG.png",
+    logo: UPLOAD_BASE + "e33dea083c7188108e075a6cd8a0df0e_hafiz-living-white.svg",
   },
   dining: {
     key: "dining",
@@ -143,8 +131,7 @@ export const BRANDS = {
     surface: "#1B1512",
     tagline:
       "Neighborhood restaurants and food-service concepts run by people who are there every service.",
-    logoLight: UPLOAD_BASE + "e05d4f826bf16d261eab0de5a15f28f2_Light.png",
-    logoInverted: UPLOAD_BASE + "84ad892c099d8f9281f00f218d7b67bb_DarkBG.png",
+    logo: UPLOAD_BASE + "8228607710e42e8926d4694205c72bbf_hafiz-dining-white.svg",
   },
   hospitality: {
     key: "hospitality",
@@ -162,8 +149,7 @@ export const BRANDS = {
     surface: "#161A19",
     tagline:
       "Boutique lodging and guest experience across the Pacific, run on the group's operating standard.",
-    logoLight: UPLOAD_BASE + "3fb9280109a57a45a17e33734d9104a1_Light.png",
-    logoInverted: UPLOAD_BASE + "27dec94f318b2c3ac38f13f7fafbf306_DarkBG.png",
+    logo: UPLOAD_BASE + "801584862d700672a1bdcaa41ae5209f_hafiz-hospitality-white.svg",
   },
   properties: {
     key: "properties",
@@ -181,8 +167,7 @@ export const BRANDS = {
     surface: "#171614",
     tagline:
       "Long-term portfolio holdings: commercial and mixed-use leasing, and asset stewardship for what the group owns.",
-    logoLight: UPLOAD_BASE + "47dcb012ed4e2b3bac4029ec2954ed8f_Light.png",
-    logoInverted: UPLOAD_BASE + "d9adc6893c396ed6fa47e27e5d4d4127_DarkBG.png",
+    logo: UPLOAD_BASE + "b523063e45b6ff9e2d9599c2407c5e3e_hafiz-properties-white.svg",
   },
 };
 

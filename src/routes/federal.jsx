@@ -4,7 +4,6 @@ import Reveal from "@/components/site/Reveal";
 import BrandLogo from "@/components/site/BrandLogo";
 import SectionHead from "@/components/site/SectionHead";
 import NaluLines from "@/components/site/NaluLines";
-import NaluDivider from "@/components/site/NaluDivider";
 import InquiryForm from "@/components/site/InquiryForm";
 import CapabilityButton from "@/components/site/CapabilityButton";
 import HeroAtmosphere from "@/components/division/HeroAtmosphere";
@@ -37,7 +36,7 @@ function FederalPage() {
   const brand = BRANDS.federal;
 
   return (
-    <SiteShell bg="#1E0B24" fg="#FFFFFF" division={brand}>
+    <SiteShell bg="#121215" fg="#FFFFFF" division={brand}>
       {/* HERO */}
       <section className="relative overflow-hidden border-b border-white/10">
         <HeroAtmosphere variant="federal" />
@@ -101,11 +100,15 @@ function FederalPage() {
           </div>
         </div>
 
-        <NaluLines className="absolute inset-x-0 bottom-0 h-20" opacity={0.7} />
+        <NaluLines
+          className="absolute inset-x-0 bottom-0 h-20"
+          stroke="#8A4F94"
+          opacity={0.28}
+        />
       </section>
 
       {/* BUYERS */}
-      <section className="border-b border-white/10 bg-[#1E0B24]">
+      <section className="border-b border-white/10 bg-[#18181C]">
         <div className="mx-auto grid max-w-[1600px] gap-8 px-4 py-10 sm:px-6 lg:grid-cols-12 lg:items-start lg:px-8">
           <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-white/40 lg:col-span-3">
             Buyers we serve
@@ -122,11 +125,12 @@ function FederalPage() {
       </section>
 
       {/* COMPETENCIES */}
-      <section className="bg-[#1E0B24]">
+      <section className="bg-[#121215]">
         <div className="mx-auto max-w-[1600px] px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
           <Reveal>
             <SectionHead
               dark
+              accent={brand.accent}
               kicker="Core competencies"
               title="Work we are built to perform."
               lede="Scoped, documented and delivered by a named program lead."
@@ -151,15 +155,17 @@ function FederalPage() {
         </div>
       </section>
 
-      <NaluDivider top="#1E0B24" bottom="#25102C" />
-
       {/* DIFFERENTIATORS + PAST PERFORMANCE */}
-      <section className="bg-[#25102C]">
+      <section
+        className="border-t bg-[#18181C]"
+        style={{ borderTopColor: "rgba(75,29,82,0.6)" }}
+      >
         <div className="mx-auto grid max-w-[1600px] gap-14 px-4 py-16 sm:px-6 lg:grid-cols-12 lg:px-8 lg:py-24">
           <div className="lg:col-span-7">
             <Reveal>
               <SectionHead
                 dark
+                accent={brand.accent}
                 kicker="Key differentiators"
                 title="Small enough to answer. Structured enough to deliver."
               />
@@ -194,15 +200,14 @@ function FederalPage() {
         </div>
       </section>
 
-      <NaluDivider top="#25102C" bottom="#1E0B24" />
-
       {/* NAICS + PROCUREMENT DATA */}
-      <section className="bg-[#1E0B24]">
+      <section className="bg-[#121215]">
         <div className="mx-auto grid max-w-[1600px] gap-14 px-4 py-16 sm:px-6 lg:grid-cols-12 lg:px-8 lg:py-24">
           <div className="lg:col-span-6">
             <Reveal>
               <SectionHead
                 dark
+                accent={brand.accent}
                 kicker="Primary NAICS codes"
                 title="Where we compete."
                 size="sm"
@@ -263,7 +268,7 @@ function FederalPage() {
       </section>
 
       {/* INQUIRY */}
-      <section id="inquiry" className="border-t border-white/10 bg-[#1E0B24]">
+      <section id="inquiry" className="border-t border-white/10 bg-[#18181C]">
         <div className="mx-auto max-w-[1600px] px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
           <InquiryForm
             dark

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { AnimatePresence, motion } from "motion/react";
 import { ChevronDown, X } from "lucide-react";
+import BrandLogo from "@/components/site/BrandLogo";
 import { BRANDS, PHASES, SWITCHER } from "@/lib/brands";
 import { cn } from "@/lib/utils";
 
@@ -53,7 +54,7 @@ export default function TopSwitcher() {
     <header className="fixed inset-x-0 top-0 z-50 h-11 border-b border-white/10 bg-[#0F0F12]/85 backdrop-blur-xl">
       <div className="mx-auto flex h-full max-w-[1600px] items-center gap-4 px-4 sm:px-6 lg:px-8">
         <Link to="/" className="flex shrink-0 items-center gap-2.5">
-          <span className="h-1.5 w-1.5 rounded-full bg-white" aria-hidden="true" />
+          <BrandLogo brand={BRANDS.group} className="h-6 sm:h-7" />
           <span className="font-mono text-[9.5px] uppercase tracking-[0.22em] text-white/45 transition-colors hover:text-white/80 md:hidden">
             Hafiz Group Co.
           </span>

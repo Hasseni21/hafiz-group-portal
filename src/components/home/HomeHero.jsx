@@ -45,7 +45,7 @@ export default function HomeHero({ hovered }) {
           </motion.p>
 
           <motion.div variants={rise} className="mt-7">
-            <BrandLogo brand={BRANDS.group} surface="dark" className="h-14 w-40 sm:h-16 sm:w-48" />
+            <BrandLogo brand={BRANDS.group} className="h-20 sm:h-24" />
           </motion.div>
 
           <motion.h1

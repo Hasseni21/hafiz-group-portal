@@ -8,7 +8,7 @@ export default function SiteFooter() {
       <div className="mx-auto max-w-[1600px] px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <BrandLogo brand={BRANDS.group} surface="dark" className="h-16 w-40" />
+            <BrandLogo brand={BRANDS.group} className="h-20" />
             <p className="mt-6 max-w-sm text-[13.5px] leading-relaxed text-white/50">
               A holding company building operating businesses with patience, shared standards and
               one accountable team.

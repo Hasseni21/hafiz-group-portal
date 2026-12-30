@@ -2,22 +2,17 @@ import { Image } from "@/components/ui/image";
 import { cn } from "@/lib/utils";
 
 /**
- * surface="light" → dark artwork on a light section (multiply drops the white plate)
- * surface="dark"  → white artwork on a dark section (screen drops the black plate)
+ * Every brand ships the same white SVG lockup (viewBox 565 × 390), so one file
+ * works on all of the site's dark surfaces. The caller sets the height; the
+ * width follows the artwork's own ratio and the internal fills are left as drawn.
  */
-export default function BrandLogo({ brand, surface = "light", className }) {
-  const src = surface === "light" ? brand.logoLight : brand.logoInverted;
-
+export default function BrandLogo({ brand, className }) {
   return (
     <Image
-      src={src}
+      src={brand.logo}
       alt={`${brand.name} logo`}
-      fittingType="fit"
-      className={cn(
-        "block",
-        surface === "light" ? "mix-blend-multiply" : "mix-blend-screen",
-        className
-      )}
+      style={{ width: "auto" }}
+      className={cn("block object-contain", className)}
     />
   );
 }

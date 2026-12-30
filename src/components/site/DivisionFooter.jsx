@@ -43,7 +43,7 @@ export default function DivisionFooter({ brand }) {
       <div className="relative mx-auto max-w-[1600px] px-4 pb-10 pt-16 sm:px-6 lg:px-8">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-5">
-            <BrandLogo brand={brand} surface="dark" className="h-9 w-32" />
+            <BrandLogo brand={brand} className="h-14" />
             <p className="mt-5 font-mono text-[9.5px] uppercase tracking-[0.2em] text-white/45">
               {brand.phase}
             </p>
@@ -85,7 +85,7 @@ export default function DivisionFooter({ brand }) {
               to="/"
               className="group mt-3 flex items-center gap-3 border border-white/10 px-3 py-2.5 transition-colors hover:border-white/30"
             >
-              <BrandLogo brand={BRANDS.group} surface="dark" className="h-5 w-24" />
+              <BrandLogo brand={BRANDS.group} className="h-9" />
               <span className="ml-auto font-mono text-[9px] uppercase tracking-[0.16em] text-white/30 group-hover:text-white/60">
                 Back to group
               </span>

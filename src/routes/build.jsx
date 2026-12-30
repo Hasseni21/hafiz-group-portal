@@ -132,6 +132,7 @@ function BuildPage() {
           <Reveal>
             <SectionHead
               dark
+              accent={brand.accent}
               kicker="Planned scope"
               title="Three ways we intend to build."
               lede="Defined now, delivered when the company opens in Phase II."

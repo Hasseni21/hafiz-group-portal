@@ -128,6 +128,7 @@ function WellnessPage() {
         <div className="mx-auto max-w-[1600px] px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
           <Reveal>
             <SectionHead
+              accent={brand.accent}
               kicker="The model"
               title="Four parts, deliberately simple."
               lede="A studio small enough to run well, with standards clear enough to repeat."
@@ -156,6 +157,7 @@ function WellnessPage() {
           <div className="lg:col-span-5">
             <Reveal>
               <SectionHead
+                accent={brand.accent}
                 kicker="For franchisees"
                 title="You get the playbook. You also get us."
                 lede="Franchise support is not a portal and a quarterly call. Every owner has direct access to the people who wrote the standards."

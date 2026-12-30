@@ -1,6 +1,10 @@
 const LOGO_BASE = "https://media.base44.com/images/public/user_693deaa4aea684e1f2b0b919/";
 
-export const CONTACT_EMAIL = "inquiries@hafizgroup.com";
+export const CONTACT_EMAIL = "HHafiz@Protonmail.com";
+export const CONTACT_PHONE = "(703) 789-7891";
+export const CONTACT_PHONE_HREF = "tel:+17037897891";
+export const CAPABILITY_PDF_URL =
+  "https://base44.app/api/apps/6b34c71c83c89d6316fece94/files/mp/public/6b34c71c83c89d6316fece94/31235b7c19b1dcd651abd0e91f65a1c3_hafiz-federal-capability-statement.pdf";
 
 export const BRANDS = {
   group: {

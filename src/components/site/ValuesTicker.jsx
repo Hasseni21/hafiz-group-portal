@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 
 const VALUES = ["Stewardship", "Precision", "Service", "Kuleana", "Longevity"];
 
@@ -21,7 +21,7 @@ export default function ValuesTicker() {
           initial={reduce ? false : { y: "55%", opacity: 0 }}
           animate={{ y: "0%", opacity: 1 }}
           exit={reduce ? {} : { y: "-55%", opacity: 0 }}
-          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
           className="absolute inset-0 block font-display text-[clamp(1.7rem,3.4vw,2.4rem)] font-light tracking-[-0.03em] text-[#0F0F12]"
         >
           {VALUES[index]}

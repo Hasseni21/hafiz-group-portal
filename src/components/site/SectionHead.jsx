@@ -1,8 +1,20 @@
+import { motion } from "motion/react";
 import { cn } from "@/lib/utils";
 
-export default function SectionHead({ kicker, title, lede, dark = false, size = "default", className }) {
+export default function SectionHead({ kicker, title, lede, dark = false, size = "default", accent, className }) {
   return (
     <div className={cn("max-w-3xl", className)}>
+      {accent && (
+        <motion.span
+          aria-hidden="true"
+          className="mb-5 block h-[2px] w-10 origin-left"
+          style={{ backgroundColor: accent }}
+          initial={{ scaleX: 0 }}
+          whileInView={{ scaleX: 1 }}
+          viewport={{ once: true, amount: 0.8 }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+        />
+      )}
       {kicker && (
         <p
           className={cn(

@@ -4,6 +4,8 @@ import { NotFound } from "@/components/NotFound";
 import { Toaster } from "@/components/ui/sonner";
 import { AuthProvider } from "@/lib/AuthContext";
 import { Base44Scripts } from "base44:document";
+import MotionProvider from "@/components/site/MotionProvider";
+import TopSwitcher from "@/components/site/TopSwitcher";
 import appCss from "@/index.css?url";
 
 export const Route = createRootRoute({
@@ -34,10 +36,13 @@ export const Route = createRootRoute({
 
 function RootComponent() {
   return (
-    <AuthProvider>
-      <Outlet />
-      <Toaster />
-    </AuthProvider>
+    <MotionProvider>
+      <AuthProvider>
+        <TopSwitcher />
+        <Outlet />
+        <Toaster />
+      </AuthProvider>
+    </MotionProvider>
   );
 }
 

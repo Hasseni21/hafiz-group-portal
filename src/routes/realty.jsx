@@ -119,6 +119,7 @@ function RealtyPage() {
         <div className="mx-auto max-w-[1600px] px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
           <Reveal>
             <SectionHead
+              accent={brand.accent}
               kicker="Planned services"
               title="Three lines of work."
               lede="Defined now, opened when the company is licensed and ready in Phase II."

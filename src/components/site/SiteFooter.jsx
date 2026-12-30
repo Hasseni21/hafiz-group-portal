@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { BRANDS, CONTACT_EMAIL, SWITCHER } from "@/lib/brands";
+import { BRANDS, CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_HREF, SWITCHER } from "@/lib/brands";
 import BrandLogo from "./BrandLogo";
 
 export default function SiteFooter() {
@@ -45,6 +45,12 @@ export default function SiteFooter() {
               className="mt-5 inline-block border-b border-white/20 pb-1 text-[13.5px] text-white/70 transition-colors hover:border-white hover:text-white"
             >
               {CONTACT_EMAIL}
+            </a>
+            <a
+              href={CONTACT_PHONE_HREF}
+              className="mt-4 block text-[13.5px] text-white/65 transition-colors hover:text-white"
+            >
+              {CONTACT_PHONE}
             </a>
             <p className="mt-8 max-w-xs text-[13px] leading-relaxed text-white/40">
               Phase I companies launch January 2027. Phase II companies are in development and not

@@ -1,6 +1,4 @@
-import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowRight, Download } from "lucide-react";
 import { Image } from "@/components/ui/image";
 import SiteShell from "@/components/site/SiteShell";
 import Reveal from "@/components/site/Reveal";
@@ -9,112 +7,37 @@ import SectionHead from "@/components/site/SectionHead";
 import NaluLines from "@/components/site/NaluLines";
 import NaluDivider from "@/components/site/NaluDivider";
 import InquiryForm from "@/components/site/InquiryForm";
+import CapabilityButton from "@/components/site/CapabilityButton";
 import { BRANDS, IMAGES } from "@/lib/brands";
-import { downloadCapabilityStatement } from "@/lib/capabilityStatement";
+import {
+  BUYERS,
+  COMPANY_DATA,
+  COMPETENCIES,
+  DIFFERENTIATORS,
+  NAICS,
+  PAST_PERFORMANCE,
+  TEAMING,
+} from "@/lib/federalData";
 
 export const Route = createFileRoute("/federal")({
   head: () => ({
     meta: [
-      { title: "Hafiz Federal LLC — Federal services, launching January 2027" },
+      { title: "Hafiz Federal LLC — Defense & civilian solutions, launching January 2027" },
       {
         name: "description",
         content:
-          "Hafiz Federal LLC delivers facilities, program and administrative support to federal civilian, defense, and state and local agencies. Capability statement available for download. Launching January 2027.",
+          "Hafiz Federal LLC delivers agile technical program management, enterprise SaaS deployment and mission support for federal civilian, defense, and state and local agencies. Capability statement available for download.",
       },
     ],
   }),
   component: FederalPage,
 });
 
-const COMPETENCIES = [
-  [
-    "Facilities support",
-    "Base operations, custodial, grounds and maintenance coordination delivered against a written quality control plan.",
-  ],
-  [
-    "Program management",
-    "Scheduling, reporting, risk tracking and stakeholder communication for multi-site programs.",
-  ],
-  [
-    "Administrative services",
-    "Records, correspondence, data entry, meeting support and workflow administration.",
-  ],
-  [
-    "Logistics support",
-    "Receiving, warehousing, inventory accountability and distribution — built for island freight.",
-  ],
-  [
-    "Construction support",
-    "Renovation, repair and minor construction delivered with vetted trade partners.",
-  ],
-  [
-    "Workforce support",
-    "Recruiting, onboarding, training records and staffing support for recurring requirements.",
-  ],
-];
-
-const DIFFERENTIATORS = [
-  [
-    "Hands-on client attention",
-    "The person who answers your call is the person accountable for delivery. One program manager, no account layer.",
-  ],
-  [
-    "Compliance from day one",
-    "Quality control, safety and reporting documentation are in place before the first task order, not after.",
-  ],
-  [
-    "Island logistics fluency",
-    "Hawaiʻi-based and built for freight timelines, vendor lead times and the realities of delivering off the mainland.",
-  ],
-];
-
-const NAICS = [
-  ["561210", "Facilities Support Services"],
-  ["541611", "Administrative Management Consulting"],
-  ["561720", "Janitorial Services"],
-  ["236220", "Commercial and Institutional Building Construction"],
-  ["561110", "Office Administrative Services"],
-];
-
-const COMPANY_DATA = [
-  ["Legal entity", "Hafiz Federal LLC"],
-  ["Structure", "Limited liability company — State of Hawaiʻi"],
-  ["Parent", "Hafiz Group LLC"],
-  ["Launch", "January 2027"],
-  ["UEI / CAGE", "Available on request"],
-  ["Socioeconomic status", "Available on request"],
-];
-
-const BUYERS = [
-  [
-    "Federal civilian",
-    "Department and agency facilities, administrative and program support requirements.",
-  ],
-  [
-    "Defense agencies",
-    "Facilities operations, logistics and construction support on and around installations.",
-  ],
-  [
-    "State and local",
-    "County, municipal and state-level facilities and administrative services.",
-  ],
-];
-
 function FederalPage() {
   const brand = BRANDS.federal;
-  const [busy, setBusy] = useState(false);
-
-  const handleDownload = () => {
-    setBusy(true);
-    try {
-      downloadCapabilityStatement();
-    } finally {
-      window.setTimeout(() => setBusy(false), 800);
-    }
-  };
 
   return (
-    <SiteShell active="/federal" bg="#1E0B24" fg="#FFFFFF">
+    <SiteShell bg="#1E0B24" fg="#FFFFFF">
       {/* HERO */}
       <section className="relative overflow-hidden border-b border-white/10">
         <div className="absolute inset-0" aria-hidden="true">
@@ -130,37 +53,26 @@ function FederalPage() {
         <div className="relative mx-auto grid max-w-[1600px] gap-12 px-4 pb-20 pt-14 sm:px-6 lg:grid-cols-12 lg:px-8 lg:pb-24 lg:pt-20">
           <div className="lg:col-span-7">
             <span className="inline-flex items-center gap-2 border border-white/20 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-white/70">
-              <span
-                className="h-1.5 w-1.5 rounded-full"
-                style={{ backgroundColor: brand.dot }}
-              />
+              <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: brand.dot }} />
               {brand.phase}
             </span>
 
             <BrandLogo brand={brand} surface="dark" className="mt-8 h-20 w-52 sm:h-24 sm:w-64" />
 
             <h1 className="mt-8 font-display text-[clamp(2.3rem,5.6vw,4.4rem)] font-light leading-[1.0] tracking-[-0.035em]">
-              Federal capability,
+              Defense & civilian
               <br />
-              <span className="font-semibold">built to specification.</span>
+              <span className="font-semibold">program execution.</span>
             </h1>
 
             <p className="mt-6 max-w-xl text-[15px] leading-[1.75] text-white/65">
-              Hafiz Federal LLC delivers facilities, program and administrative support to federal
-              civilian, defense, and state and local agencies — structured for documentation and
-              accountability from the first day of performance.
+              Agile technical program management, enterprise SaaS deployment and mission support
+              across the Indo-Pacific and the National Capital Region — for federal civilian,
+              defense, and state and local agencies.
             </p>
 
             <div className="mt-9 flex flex-wrap items-center gap-3">
-              <button
-                type="button"
-                onClick={handleDownload}
-                style={{ backgroundColor: brand.cta, color: brand.ctaText }}
-                className="group inline-flex items-center gap-2 px-6 py-3.5 font-mono text-[11px] uppercase tracking-[0.18em] transition-transform duration-300 hover:-translate-y-0.5 motion-reduce:hover:translate-y-0"
-              >
-                <Download className="h-3.5 w-3.5" />
-                {busy ? "Preparing" : "Capability statement"}
-              </button>
+              <CapabilityButton>Capability statement</CapabilityButton>
               <a
                 href="#inquiry"
                 className="inline-flex items-center gap-2 border border-white/25 px-6 py-3.5 font-mono text-[11px] uppercase tracking-[0.18em] text-white transition-colors hover:border-white"
@@ -173,30 +85,22 @@ function FederalPage() {
           <div className="lg:col-span-5">
             <div className="border border-white/15 bg-white/[0.04] p-6 backdrop-blur-sm sm:p-8 lg:sticky lg:top-24">
               <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/45">
-                Capability statement
+                Capability statement · PDF
               </p>
               <h2 className="mt-3 font-display text-xl font-medium leading-snug tracking-[-0.02em]">
                 One page. What a contracting officer needs.
               </h2>
               <p className="mt-3 text-[13px] leading-relaxed text-white/55">
-                Core competencies, differentiators, target NAICS codes and company data — generated
-                as a PDF, ready to attach to a sources-sought response.
+                Core competencies, differentiators, past performance, NAICS codes and procurement
+                data — ready to attach to a sources-sought response.
               </p>
 
-              <button
-                type="button"
-                onClick={handleDownload}
-                style={{ backgroundColor: brand.cta, color: brand.ctaText }}
-                className="mt-6 inline-flex w-full items-center justify-center gap-2 px-5 py-3.5 font-mono text-[11px] uppercase tracking-[0.16em] transition-transform duration-300 hover:-translate-y-0.5 motion-reduce:hover:translate-y-0"
-              >
-                <Download className="h-3.5 w-3.5" />
-                {busy ? "Preparing PDF" : "Download PDF"}
-              </button>
+              <CapabilityButton className="mt-6 w-full">Download PDF</CapabilityButton>
 
               <div className="mt-6 space-y-2.5 border-t border-white/10 pt-5 font-mono text-[10px] uppercase tracking-[0.14em]">
-                {COMPANY_DATA.slice(2, 5).map(([key, value]) => (
+                {[COMPANY_DATA[2], COMPANY_DATA[3], COMPANY_DATA[4]].map(([key, value]) => (
                   <div key={key} className="flex justify-between gap-4">
-                    <span className="text-white/35">{key}</span>
+                    <span className="shrink-0 text-white/35">{key}</span>
                     <span className="text-right text-white/70">{value}</span>
                   </div>
                 ))}
@@ -237,7 +141,7 @@ function FederalPage() {
             />
           </Reveal>
 
-          <div className="mt-12 grid gap-px border-t border-white/10 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-12 grid gap-px border-t border-white/10 sm:grid-cols-2 lg:grid-cols-4">
             {COMPETENCIES.map(([title, body], index) => (
               <Reveal key={title} delay={index * 0.06}>
                 <div className="h-full border-b border-white/10 py-8 sm:pr-8">
@@ -257,60 +161,23 @@ function FederalPage() {
 
       <NaluDivider top="#1E0B24" bottom="#25102C" />
 
-      {/* DIFFERENTIATORS */}
+      {/* DIFFERENTIATORS + PAST PERFORMANCE */}
       <section className="bg-[#25102C]">
-        <div className="mx-auto max-w-[1600px] px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
-          <div className="grid gap-12 lg:grid-cols-12">
-            <div className="lg:col-span-5">
-              <Reveal>
-                <SectionHead
-                  dark
-                  kicker="Differentiators"
-                  title="Small enough to answer. Structured enough to deliver."
-                />
-              </Reveal>
-            </div>
-            <div className="lg:col-span-7">
-              <div className="space-y-10">
-                {DIFFERENTIATORS.map(([title, body], index) => (
-                  <Reveal key={title} delay={index * 0.08}>
-                    <div className="border-l pl-6" style={{ borderColor: `${brand.dot}66` }}>
-                      <h3 className="font-display text-[15px] font-medium text-white">{title}</h3>
-                      <p className="mt-2 max-w-lg text-[13.5px] leading-relaxed text-white/55">
-                        {body}
-                      </p>
-                    </div>
-                  </Reveal>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <NaluDivider top="#25102C" bottom="#1E0B24" />
-
-      {/* NAICS + DATA */}
-      <section className="bg-[#1E0B24]">
         <div className="mx-auto grid max-w-[1600px] gap-14 px-4 py-16 sm:px-6 lg:grid-cols-12 lg:px-8 lg:py-24">
           <div className="lg:col-span-7">
             <Reveal>
               <SectionHead
                 dark
-                kicker="Target NAICS"
-                title="Where we intend to compete."
-                size="sm"
-                lede="Primary and supporting codes for facilities, administrative and construction support requirements."
+                kicker="Key differentiators"
+                title="Small enough to answer. Structured enough to deliver."
               />
             </Reveal>
-            <div className="mt-8 border-t border-white/10">
-              {NAICS.map(([code, label], index) => (
-                <Reveal key={code} delay={index * 0.05}>
-                  <div className="flex items-baseline gap-5 border-b border-white/10 py-4">
-                    <span className="font-mono text-[11px] tracking-[0.08em] text-white/80">
-                      {code}
-                    </span>
-                    <span className="text-[13.5px] text-white/55">{label}</span>
+            <div className="mt-10 grid gap-8 sm:grid-cols-2">
+              {DIFFERENTIATORS.map(([title, body], index) => (
+                <Reveal key={title} delay={index * 0.07}>
+                  <div className="h-full border-l pl-6" style={{ borderColor: `${brand.dot}66` }}>
+                    <h3 className="font-display text-[15px] font-medium text-white">{title}</h3>
+                    <p className="mt-2 text-[13.5px] leading-relaxed text-white/55">{body}</p>
                   </div>
                 </Reveal>
               ))}
@@ -320,12 +187,75 @@ function FederalPage() {
           <div className="lg:col-span-5">
             <Reveal delay={0.1}>
               <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/45">
-                Company data
+                Past performance
+              </p>
+              <div className="mt-5 border-t border-white/10">
+                {PAST_PERFORMANCE.map(([title, body]) => (
+                  <div key={title} className="border-b border-white/10 py-5">
+                    <p className="text-[14px] font-medium text-white">{title}</p>
+                    <p className="mt-1.5 text-[13px] leading-relaxed text-white/50">{body}</p>
+                  </div>
+                ))}
+              </div>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      <NaluDivider top="#25102C" bottom="#1E0B24" />
+
+      {/* NAICS + PROCUREMENT DATA */}
+      <section className="bg-[#1E0B24]">
+        <div className="mx-auto grid max-w-[1600px] gap-14 px-4 py-16 sm:px-6 lg:grid-cols-12 lg:px-8 lg:py-24">
+          <div className="lg:col-span-6">
+            <Reveal>
+              <SectionHead
+                dark
+                kicker="Primary NAICS codes"
+                title="Where we compete."
+                size="sm"
+              />
+            </Reveal>
+            <div className="mt-8 border-t border-white/10">
+              {NAICS.map(([code, label], index) => (
+                <Reveal key={code} delay={index * 0.04}>
+                  <div className="flex items-baseline gap-5 border-b border-white/10 py-4">
+                    <span className="font-mono text-[11px] tracking-[0.08em] text-white/80">
+                      {code}
+                    </span>
+                    <span className="text-[13.5px] text-white/55">{label}</span>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+
+            <Reveal delay={0.1}>
+              <p className="mt-10 font-mono text-[10px] uppercase tracking-[0.2em] text-white/45">
+                Teaming vehicles
+              </p>
+              <ul className="mt-4 space-y-2.5">
+                {TEAMING.map((item) => (
+                  <li key={item} className="flex items-center gap-3 text-[13.5px] text-white/60">
+                    <span
+                      className="h-1 w-1 shrink-0 rounded-full"
+                      style={{ backgroundColor: brand.dot }}
+                    />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+          </div>
+
+          <div className="lg:col-span-5 lg:col-start-8">
+            <Reveal delay={0.1}>
+              <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/45">
+                Procurement data
               </p>
               <div className="mt-5 border-t border-white/10">
                 {COMPANY_DATA.map(([key, value]) => (
                   <div key={key} className="flex justify-between gap-6 border-b border-white/10 py-3.5">
-                    <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-white/35">
+                    <span className="shrink-0 font-mono text-[10px] uppercase tracking-[0.14em] text-white/35">
                       {key}
                     </span>
                     <span className="text-right text-[13px] text-white/70">{value}</span>
@@ -333,8 +263,7 @@ function FederalPage() {
                 ))}
               </div>
               <p className="mt-5 text-[12.5px] leading-relaxed text-white/40">
-                Registration details are shared directly with contracting officers and teaming
-                partners during pre-launch discussions.
+                Hassen A. Hafiz, Managing Principal. Honolulu, HI and Fairfax, VA (Washington, DC).
               </p>
             </Reveal>
           </div>

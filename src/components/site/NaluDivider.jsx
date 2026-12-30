@@ -1,20 +1,45 @@
-export default function NaluDivider({ top = "#1E0B24", bottom = "#25102C", flip = false }) {
+import { motion, useReducedMotion } from "motion/react";
+
+const WAVE =
+  "M0,44 C120,6 240,6 360,44 S600,82 720,44 S960,6 1080,44 S1320,82 1440,44";
+const EASE = [0.22, 1, 0.36, 1];
+
+export default function NaluDivider({ top = "#1E0B24", bottom = "#25102C" }) {
+  const reduce = useReducedMotion();
+  const duration = reduce ? 0 : 1.1;
+
   return (
-    <div style={{ backgroundColor: top }}>
+    <div style={{ background: `linear-gradient(to bottom, ${top}, ${bottom})` }}>
       <svg
-        viewBox="0 0 1440 120"
-        preserveAspectRatio="none"
+        viewBox="0 0 1440 100"
+        preserveAspectRatio="xMidYMid slice"
         aria-hidden="true"
-        className={
-          flip
-            ? "block h-[56px] w-full rotate-180 sm:h-[100px]"
-            : "block h-[56px] w-full sm:h-[100px]"
-        }
+        className="block aspect-[14.4/1] min-h-[80px] w-full"
       >
-        <path
-          d="M0,70 C160,24 320,104 480,78 C640,52 800,6 960,30 C1120,54 1300,96 1440,64 L1440,120 L0,120 Z"
-          fill={bottom}
+        <motion.path
+          d={WAVE}
+          fill="none"
+          stroke="#4B1D52"
+          strokeWidth="4"
+          initial={{ pathLength: 0 }}
+          whileInView={{ pathLength: 1, transition: { duration, ease: EASE } }}
+          viewport={{ once: true, amount: 0.3 }}
         />
+        <g transform="translate(0,12)">
+          <motion.path
+            d={WAVE}
+            fill="none"
+            stroke="#FFFFFF"
+            strokeWidth="1.5"
+            strokeOpacity="0.85"
+            initial={{ pathLength: 0 }}
+            whileInView={{
+              pathLength: 1,
+              transition: { duration, delay: reduce ? 0 : 0.15, ease: EASE },
+            }}
+            viewport={{ once: true, amount: 0.3 }}
+          />
+        </g>
       </svg>
     </div>
   );

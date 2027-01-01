@@ -11,6 +11,7 @@ import { BRANDS } from "@/lib/brands";
 import {
   BUYERS,
   COMPANY_DATA,
+  CONTACT,
   COMPETENCIES,
   DIFFERENTIATORS,
   NAICS,
@@ -264,8 +265,23 @@ function FederalPage() {
                 ))}
               </div>
               <p className="mt-5 text-[12.5px] leading-relaxed text-white/40">
-                Hassen A. Hafiz, Managing Principal. Honolulu, HI and Fairfax, VA (Washington, DC).
+                {CONTACT.poc.name}, {CONTACT.poc.title}. Honolulu, HI and Fairfax, VA (Washington,
+                DC).
               </p>
+              <div className="mt-4 flex flex-col gap-2">
+                <a
+                  href={`mailto:${CONTACT.procurement}`}
+                  className="w-fit border-b border-white/20 pb-0.5 font-mono text-[10px] uppercase tracking-[0.16em] text-white/55 transition-colors hover:border-white hover:text-white"
+                >
+                  {CONTACT.procurement} · Procurement
+                </a>
+                <a
+                  href={`mailto:${CONTACT.poc.email}`}
+                  className="w-fit border-b border-white/20 pb-0.5 font-mono text-[10px] uppercase tracking-[0.16em] text-white/55 transition-colors hover:border-white hover:text-white"
+                >
+                  {CONTACT.poc.email} · Managing Principal
+                </a>
+              </div>
             </Reveal>
           </div>
         </div>

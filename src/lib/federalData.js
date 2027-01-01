@@ -90,3 +90,13 @@ export const TEAMING = [
   "Subcontract & JV teaming with primes",
   "Pursuing SBA VetCert & HUBZone",
 ];
+
+export const CONTACT = {
+  domain: "hafizfederal.com",
+  procurement: "contact@hafizfederal.com",
+  poc: {
+    name: "Hassen A. Hafiz",
+    title: "Managing Principal",
+    email: "hassen@hafizfederal.com",
+  },
+};

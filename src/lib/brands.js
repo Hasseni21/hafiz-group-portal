@@ -1,7 +1,8 @@
 const UPLOAD_BASE =
   "https://base44.app/api/apps/6b34c71c83c89d6316fece94/files/mp/public/6b34c71c83c89d6316fece94/";
 
-export const CONTACT_EMAIL = "HHafiz@Protonmail.com";
+export const CONTACT_EMAIL = "contact@hafizholdings.com";
+export const CONTACT_DOMAIN = "hafizholdings.com";
 export const CONTACT_PHONE = "(703) 789-7891";
 export const CONTACT_PHONE_HREF = "tel:+17037897891";
 export const CAPABILITY_PDF_URL =
@@ -13,6 +14,8 @@ export const BRANDS = {
     name: "Hafiz Group LLC",
     short: "Group",
     path: "/",
+    domain: "hafizholdings.com",
+    email: CONTACT_EMAIL,
     phase: "Parent company",
     phaseShort: "Parent",
     market: "Holding company",
@@ -31,6 +34,9 @@ export const BRANDS = {
     name: "Hafiz Federal LLC",
     short: "Federal",
     path: "/federal",
+    domain: "hafizfederal.com",
+    email: "contact@hafizfederal.com",
+    pocEmail: "hassen@hafizfederal.com",
     phase: "Phase I · Launching January 2027",
     phaseShort: "Phase I",
     market: "Federal contracting",
@@ -49,6 +55,8 @@ export const BRANDS = {
     name: "Hafiz Wellness LLC",
     short: "Wellness",
     path: "/wellness",
+    domain: "hafizwellness.com",
+    email: "contact@hafizwellness.com",
     phase: "Phase I · Fitness franchising",
     phaseShort: "Phase I",
     market: "Fitness franchising",
@@ -67,6 +75,8 @@ export const BRANDS = {
     name: "Hafiz Build",
     short: "Build",
     path: "/build",
+    domain: "hafizbuild.com",
+    email: "contact@hafizbuild.com",
     phase: "Phase II · Future state",
     phaseShort: "Phase II",
     market: "General contracting",
@@ -85,6 +95,8 @@ export const BRANDS = {
     name: "Hafiz Realty",
     short: "Realty",
     path: "/realty",
+    domain: "hafizrealtygroup.com",
+    email: "contact@hafizrealtygroup.com",
     phase: "Phase II · Future state",
     phaseShort: "Phase II",
     market: "Brokerage & acquisitions",
@@ -102,6 +114,8 @@ export const BRANDS = {
     name: "Hafiz Living",
     short: "Living",
     path: "/living",
+    domain: "hafizliving.com",
+    email: "contact@hafizliving.com",
     phase: "Phase III · In development",
     phaseShort: "Phase III",
     market: "Residential communities",
@@ -120,6 +134,8 @@ export const BRANDS = {
     name: "Hafiz Dining",
     short: "Dining",
     path: "/dining",
+    domain: "hafizdining.com",
+    email: "contact@hafizdining.com",
     phase: "Phase III · In development",
     phaseShort: "Phase III",
     market: "Restaurants & food service",
@@ -138,6 +154,8 @@ export const BRANDS = {
     name: "Hafiz Hospitality",
     short: "Hospitality",
     path: "/hospitality",
+    domain: "hafizhospitality.com",
+    email: "contact@hafizhospitality.com",
     phase: "Phase IV · Horizon division",
     phaseShort: "Phase IV",
     market: "Hotels & guest experience",
@@ -156,6 +174,8 @@ export const BRANDS = {
     name: "Hafiz Properties",
     short: "Properties",
     path: "/properties",
+    domain: "hafizproperty.com",
+    email: "contact@hafizproperty.com",
     phase: "Phase IV · Horizon division",
     phaseShort: "Phase IV",
     market: "Portfolio holdings & leasing",

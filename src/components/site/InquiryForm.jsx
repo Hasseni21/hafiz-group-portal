@@ -22,6 +22,7 @@ export default function InquiryForm({
   });
   const [errors, setErrors] = useState({});
   const [mailto, setMailto] = useState("");
+  const contactEmail = brand.email || CONTACT_EMAIL;
 
   const update = (key) => (event) => {
     const value = event.target.value;
@@ -50,7 +51,7 @@ export default function InquiryForm({
       .filter(Boolean)
       .join("\n");
 
-    const href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
+    const href = `mailto:${contactEmail}?subject=${encodeURIComponent(
       subject
     )}&body=${encodeURIComponent(body)}`;
     setMailto(href);
@@ -95,7 +96,7 @@ export default function InquiryForm({
           {lede}
         </p>
         <a
-          href={`mailto:${CONTACT_EMAIL}`}
+          href={`mailto:${contactEmail}`}
           className={cn(
             "mt-8 inline-block border-b pb-1 font-mono text-[10px] uppercase tracking-[0.18em] transition-colors",
             dark
@@ -103,7 +104,7 @@ export default function InquiryForm({
               : "border-[#0F0F12]/20 text-[#0F0F12]/60 hover:border-[#0F0F12] hover:text-[#0F0F12]"
           )}
         >
-          {CONTACT_EMAIL}
+          {contactEmail}
         </a>
       </div>
 

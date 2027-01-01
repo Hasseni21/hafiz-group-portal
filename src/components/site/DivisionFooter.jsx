@@ -95,10 +95,10 @@ export default function DivisionFooter({ brand }) {
           <div className="lg:col-span-3">
             <p className={KICKER}>Direct contact</p>
             <a
-              href={`mailto:${CONTACT_EMAIL}`}
+              href={`mailto:${brand.email || CONTACT_EMAIL}`}
               className="mt-4 block border-b border-white/10 pb-2 text-[13px] text-white/70 transition-colors hover:border-white/40 hover:text-white"
             >
-              {CONTACT_EMAIL}
+              {brand.email || CONTACT_EMAIL}
             </a>
             <a
               href={CONTACT_PHONE_HREF}
